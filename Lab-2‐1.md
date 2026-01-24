@@ -1,6 +1,9 @@
 # Lab
 
-## Design a Netwprk for 10.5.0.0/16
+## Design a Netwprk for 10.5.0.0/16 for the table below
 
 [NET 330 Week 2 Subnetting.pptx](https://github.com/user-attachments/files/24840298/NET.330.Week.2.Subnetting.pptx)
+
+<img width="337" height="162" alt="image" src="https://github.com/user-attachments/assets/0e4cc870-4606-4eaf-9206-72329b0e1966" />
+
  
