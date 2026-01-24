@@ -21,6 +21,8 @@ All edge switches assigned VLAN 100 (FacStaff) on ports 4-12
 
 <img width="706" height="399" alt="image" src="https://github.com/user-attachments/assets/67b82928-06ae-47dd-92dd-8c23fe6f0ff9" />
 
+<img width="311" height="56" alt="image" src="https://github.com/user-attachments/assets/ca513c46-dbf6-4ee6-8b8d-4222117f51f8" />
+
 <img width="697" height="434" alt="image" src="https://github.com/user-attachments/assets/49a21eae-4e47-400e-a04b-8033800102b0" />
 
 All edge switches assigned VLAN 110 (Student) on ports 13-20
