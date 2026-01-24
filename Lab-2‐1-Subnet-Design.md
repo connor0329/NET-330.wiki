@@ -11,4 +11,10 @@
 <img width="776" height="178" alt="image" src="https://github.com/user-attachments/assets/ebb0b70f-d6b6-400c-a90d-b2e6e105d6ba" />
 
 
- 
+## Configure the Network in Packet Tracer
+
+### Edge Configuration 
+
+Add vlans to the vlan database
+
+All edge switches assigned VLAN 100 (FacStaff) on ports 4-12 
