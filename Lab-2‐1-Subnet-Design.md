@@ -57,5 +57,17 @@ Assign Student PC's IP's from VLAN 110
 
 Assign Lab PC's appropriate IP's
 
+* Lab1
+
+<img width="498" height="236" alt="image" src="https://github.com/user-attachments/assets/5fc8dd6e-5e46-454f-ba29-403aed8aa46f" />
+
+<img width="526" height="119" alt="image" src="https://github.com/user-attachments/assets/d660cac7-c05e-4c3f-aed2-f6bef9b63ab0" />
+
+* Lab2
+
+<img width="496" height="241" alt="image" src="https://github.com/user-attachments/assets/bfb853f8-d3cd-41f7-bfa1-c4d63a9ab3e7" />
+
+<img width="508" height="245" alt="image" src="https://github.com/user-attachments/assets/432a715e-ac69-4d54-8529-da7c676e797c" />
+
 
 
