@@ -79,7 +79,7 @@ Assign Lab PC's appropriate IP's
    * Lab1 VLAN 130
    * Lab2 VLAN 140
 
-## Configure Trunking
+### Configure Trunking
 
 
 
