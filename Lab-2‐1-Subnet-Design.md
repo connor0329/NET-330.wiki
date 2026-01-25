@@ -41,3 +41,14 @@ West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
 
 <img width="285" height="23" alt="image" src="https://github.com/user-attachments/assets/8a5a3122-4e1a-45e6-8fb3-d3b6ed87f98a" />
 
+### Configure End User Devices
+
+Assign FacStaff PC's IP's from VLAN 100 (make sure netmask and gateway are correct)
+
+<img width="697" height="310" alt="image" src="https://github.com/user-attachments/assets/f0074ff8-2ae9-4256-9fc1-f00ec9ed179c" />
+
+<img width="496" height="350" alt="image" src="https://github.com/user-attachments/assets/a890632a-ac53-4408-8a18-198e89d47bd4" />
+
+
+
+
