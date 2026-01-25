@@ -4,6 +4,8 @@
 
 [NET 330 Week 2 Subnetting.pptx](https://github.com/user-attachments/files/24840298/NET.330.Week.2.Subnetting.pptx)
 
+### Table
+
 <img width="337" height="162" alt="image" src="https://github.com/user-attachments/assets/0e4cc870-4606-4eaf-9206-72329b0e1966" />
 
 ### Completed Network
@@ -106,3 +108,7 @@ Configure trunk ports for Edge switches
    * FastEthernet 0/1 or 0/2 on the "Core Switches" are the interfaces that use trunking to combine all the VLANs
 
 <img width="1260" height="462" alt="image" src="https://github.com/user-attachments/assets/0cfc18d9-a9b4-4810-8de6-d3f6d3b71f65" />
+
+### Enable routing on the the East-Core Switch
+
+Assign the router addresses from the table in [Step 1]()
