@@ -49,6 +49,13 @@ Assign FacStaff PC's IP's from VLAN 100 (make sure netmask and gateway are corre
 
 <img width="496" height="350" alt="image" src="https://github.com/user-attachments/assets/a890632a-ac53-4408-8a18-198e89d47bd4" />
 
+Assign Student PC's IP's from VLAN 110
+
+<img width="703" height="309" alt="image" src="https://github.com/user-attachments/assets/22c17e41-c45e-438a-9256-dc669291cf8e" />
+
+<img width="544" height="244" alt="image" src="https://github.com/user-attachments/assets/4bf297b5-32cb-463c-938c-729f12d8849e" />
+
+Assign Lab PC's appropriate IP's
 
 
 
