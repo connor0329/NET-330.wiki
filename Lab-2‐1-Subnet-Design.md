@@ -4,8 +4,6 @@
 
 [NET 330 Week 2 Subnetting.pptx](https://github.com/user-attachments/files/24840298/NET.330.Week.2.Subnetting.pptx)
 
-### Table
-
 <img width="337" height="162" alt="image" src="https://github.com/user-attachments/assets/0e4cc870-4606-4eaf-9206-72329b0e1966" />
 
 ### Completed Network
@@ -111,4 +109,4 @@ Configure trunk ports for Edge switches
 
 ### Enable routing on the the East-Core Switch
 
-Assign the router addresses from the table in [Step 1]()
+Assign the router addresses from the table in [Step 1](#completed-network)
