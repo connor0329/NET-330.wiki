@@ -70,4 +70,16 @@ Assign Lab PC's appropriate IP's
 <img width="508" height="245" alt="image" src="https://github.com/user-attachments/assets/432a715e-ac69-4d54-8529-da7c676e797c" />
 
 
+### Connect Devices to Edge Switch
+
+* Use Copper Straight Through Wire 
+* Connect the FacStaff PCs to FastEthernet ports 4-12 (VLAN 100)
+* Connect the Student PCs to FastEthernet ports 13-20 (VLAN 110)
+* Assign the Lab PCs to FastEthernet ports 21-24 on the East (VLAN 130) and West Edge Switches (VLAN 140)
+   * Lab1 VLAN 130
+   * Lab2 VLAN 140
+
+## Configure Trunking
+
+
 
