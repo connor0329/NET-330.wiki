@@ -110,3 +110,35 @@ Configure trunk ports for Edge switches
 ### Enable routing on the the East-Core Switch
 
 Assign the router addresses from the table in [Step 1](#completed-network)
+
+VLAN 100
+
+```bash
+enable
+conf t
+ip routing 
+interface vlan 100
+ip address 10.5.11.1 255.255.255.0
+```
+
+VLAN 110
+
+```bash
+interface vlan 110
+ip address 10.5.8.1 255.255.254.0
+```
+
+VLAN 130
+
+```bash
+interface vlan 130 
+ip address 10.5.12.1 255.255.255.192
+```
+
+VLAN 140
+
+```bash
+interface vlan 140
+ip address 10.5.12.65 255.255.255.192
+```
+
