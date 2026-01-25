@@ -33,4 +33,11 @@ East-Edge-02 assigned VLAN 130 (Lab1) on ports 21-24
 
 <img width="183" height="20" alt="image" src="https://github.com/user-attachments/assets/905292a4-59d8-45d7-85a1-b49860d65e91" />
 
+<img width="285" height="60" alt="image" src="https://github.com/user-attachments/assets/6ceb01bd-9dd5-47fb-96f6-ca1eb15aa1b4" />
+
+West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
+
+<img width="187" height="21" alt="image" src="https://github.com/user-attachments/assets/a58f0a17-ff97-4264-8851-4ed996aea0ae" />
+
+<img width="285" height="23" alt="image" src="https://github.com/user-attachments/assets/8a5a3122-4e1a-45e6-8fb3-d3b6ed87f98a" />
 
