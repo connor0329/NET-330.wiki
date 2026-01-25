@@ -29,3 +29,8 @@ All edge switches assigned VLAN 110 (Student) on ports 13-20
 
 <img width="295" height="22" alt="image" src="https://github.com/user-attachments/assets/3cb6b4a4-c3e9-47ac-9b17-26b654d3e3d6" />
 
+East-Edge-02 assigned VLAN 130 (Lab1) on ports 21-24
+
+<img width="183" height="20" alt="image" src="https://github.com/user-attachments/assets/905292a4-59d8-45d7-85a1-b49860d65e91" />
+
+
