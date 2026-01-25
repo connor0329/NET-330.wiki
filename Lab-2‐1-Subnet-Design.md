@@ -98,3 +98,5 @@ Configure trunk ports for Edge switches
    * If the East Edge switch is connected to the Student (VLAN 110) and FacStaff (VLAN 100) PCs both VLAN 100 and 110 most be allowed via the FastEthernet 0/1 interface
    * If a Lab1 (VLAN 130) or Lab2 (VLAN 140) PC is also connected to said switch the respective VLANs must also be allowed 
 
+### Connect Edge Switches to Core
+
