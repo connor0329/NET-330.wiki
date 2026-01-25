@@ -41,7 +41,7 @@ West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
 
 <img width="285" height="23" alt="image" src="https://github.com/user-attachments/assets/8a5a3122-4e1a-45e6-8fb3-d3b6ed87f98a" />
 
-### Configure End User Devices
+### Configure End User Devices (PCs and Laptops)
 
 Assign FacStaff PC's IP's from VLAN 100 (make sure netmask and gateway are correct)
 
@@ -79,7 +79,13 @@ Assign Lab PC's appropriate IP's
    * Lab1 VLAN 130
    * Lab2 VLAN 140
 
+<img width="1396" height="476" alt="image" src="https://github.com/user-attachments/assets/7935f568-f54a-40dd-8f22-7cc2c12c4937" />
+
+
 ### Configure Trunking
 
+Add vlans 100, 110, 130, and 140 to the vlan database on Core Switches
+
+<img width="324" height="139" alt="image" src="https://github.com/user-attachments/assets/10865b95-5a7d-4cf3-8b4b-eaf8489927d9" />
 
 
