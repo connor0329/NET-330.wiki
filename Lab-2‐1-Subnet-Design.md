@@ -88,5 +88,7 @@ Add vlans 100, 110, 130, and 140 to the vlan database on Core Switches
 
 <img width="324" height="139" alt="image" src="https://github.com/user-attachments/assets/10865b95-5a7d-4cf3-8b4b-eaf8489927d9" />
 
+Configure FastEthernet 0/1 and 0/2 as trunk ports for the appropriate vlans
+
 <img width="373" height="34" alt="image" src="https://github.com/user-attachments/assets/f20dd0d3-2558-43e1-9b4d-5d370a64f57f" />
 
