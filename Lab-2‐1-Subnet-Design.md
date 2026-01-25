@@ -144,5 +144,6 @@ ip address 10.5.12.65 255.255.255.192
 
 ### Configure Gigabit Ethernet 0/1 on both East and West core switches as trunk ports for defined vlans
 
+<img width="337" height="48" alt="image" src="https://github.com/user-attachments/assets/708af586-557d-4b5a-8b64-c664905f8169" />
 
 
