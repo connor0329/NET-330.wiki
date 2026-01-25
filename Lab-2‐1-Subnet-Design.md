@@ -104,3 +104,5 @@ Configure trunk ports for Edge switches
 * Use the FastEthernet 0/1 interface on each "Edge Switches" to connect to either FastEthernet 0/1 or 0/2 on the "Core Switches"
    * FastEthernet 0/1 on the "Edge Switches" are the interfaces that use trunking to combine specific VLANs
    * FastEthernet 0/1 or 0/2 on the "Core Switches" are the interfaces that use trunking to combine all the VLANs
+
+<img width="1260" height="462" alt="image" src="https://github.com/user-attachments/assets/0cfc18d9-a9b4-4810-8de6-d3f6d3b71f65" />
