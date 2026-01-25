@@ -13,7 +13,7 @@
 
 ## Configure the Network in Packet Tracer
 
-### Edge Configuration 
+### Switch (Edge) Configuration 
 
 * Add vlans to the vlan database
 
