@@ -32,3 +32,12 @@ Start address is up to you
 #### Lab2
 
 <img width="697" height="391" alt="image" src="https://github.com/user-attachments/assets/76ddf4a8-0458-46a2-b36a-782cdfa83146" />
+
+
+## DHCP Server Test
+
+Add a workstation directly to East-Core-Switch on VLAN1
+
+<img width="1148" height="229" alt="image" src="https://github.com/user-attachments/assets/61976d35-fa50-4b99-97a5-0e235a9ebebf" />
+
+Workstation will be able to get an IP address from the DHCP server after running `ipconfig /renew`
