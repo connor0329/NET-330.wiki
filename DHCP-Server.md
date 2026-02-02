@@ -13,18 +13,22 @@
 
 ### Create a Pool for each of your FacStaff, Student, Lab1, and Lab2 VLANs
 
+Make sure to have the correct **Subnet Mask** and **Gateway**
+
+Start address is up to you
+
 #### FacStaff
 
 <img width="689" height="378" alt="image" src="https://github.com/user-attachments/assets/f8b926e0-27b7-48d5-ba49-f0df478669e8" />
 
 #### Student 
 
-<img width="692" height="392" alt="image" src="https://github.com/user-attachments/assets/a5801bc2-1a4b-4191-82d5-4dddd6fac46e" />
+<img width="695" height="386" alt="image" src="https://github.com/user-attachments/assets/06f30b36-ee10-4dae-a244-a85890d28419" />
 
 #### Lab1
 
-<img width="694" height="393" alt="image" src="https://github.com/user-attachments/assets/5d49f1a4-cd0e-4392-bbfe-ee5428a71e2a" />
+<img width="685" height="377" alt="image" src="https://github.com/user-attachments/assets/cf295b6c-8386-45f3-ba25-6bfb3ef6cbf6" />
 
 #### Lab2
 
-<img width="691" height="384" alt="image" src="https://github.com/user-attachments/assets/d1eb9afd-ad2e-4a00-9569-993aa71c4dfd" />
+<img width="697" height="391" alt="image" src="https://github.com/user-attachments/assets/76ddf4a8-0458-46a2-b36a-782cdfa83146" />
