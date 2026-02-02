@@ -32,4 +32,7 @@ name Management
 ```bash
 interface vlan 1
 ip address 10.5.10.1 255.255.255.0
+no shutdown
 ```
+
+The VLAN 1 interface is disabled (shutdown) by default which is why we have to run the command `no shutdown`
