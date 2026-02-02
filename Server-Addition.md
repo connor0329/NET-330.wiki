@@ -23,7 +23,6 @@ IP
 ```bash
 enable
 conf t 
-interface FastEthernet 0/3
 vlan 1
 name Management 
 ```
