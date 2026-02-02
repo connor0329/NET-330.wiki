@@ -36,3 +36,9 @@ no shutdown
 ```
 
 The VLAN 1 interface is disabled (shutdown) by default which is why we have to run the command `no shutdown`
+
+
+### Successful Ping 
+
+<img width="1470" height="603" alt="image" src="https://github.com/user-attachments/assets/8a4eebf9-bc19-4fba-b06b-6a2e9265e7f4" />
+
