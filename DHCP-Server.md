@@ -36,8 +36,33 @@ Start address is up to you
 
 ## DHCP Server Test
 
-Add a workstation directly to East-Core-Switch on VLAN1
+Add a workstation directly to East-Core-Switch on a VLAN1 interface (hint: any interface that hasn't been configured for VLANs will automatically be on VLAN 1)
 
 <img width="1148" height="229" alt="image" src="https://github.com/user-attachments/assets/61976d35-fa50-4b99-97a5-0e235a9ebebf" />
 
 Workstation will be able to get an IP address from the DHCP server after running `ipconfig /renew`
+
+
+## Configure DHCP Relay
+
+East-Core-Switch is the router for your VLANs. Remember - DHCP requests are broadcasts and cannot cross a router without help!
+To get DHCP broadcasts from your user VLANs (100, 110, 130, 140), you need to tell the router to forward them to your DHCP server.
+
+### VLAN 100, 110, 130, 140
+
+```bash
+interface [VLAN number]
+ip helper-address 10.5.10.2
+```
+<img width="293" height="122" alt="image" src="https://github.com/user-attachments/assets/301e5350-3575-4e11-b64c-c1c46b6c4ddc" />
+
+Just specify the VLAN interface and give it the IP address of the DHCP Server (10.5.10.2)
+
+
+## Configure boxes to use DHCP
+
+Go into the configuration on your Admin, Student, and Lab Workstations, Laptops and change the Gateway from static to DHCP
+
+<img width="700" height="314" alt="image" src="https://github.com/user-attachments/assets/a1af66d5-0d22-42e0-9b47-0110691957c4" />
+
+Do this for every machine
