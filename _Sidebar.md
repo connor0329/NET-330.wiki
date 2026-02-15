@@ -1,7 +1,10 @@
-Week 2   
+# Week 2   
 [[Subnet Design]]
 
-Week 3   
+# Week 3   
 [[DHCP Capture]]   
 [[Server Addition]]      
 [[DHCP Server]]   
+
+# Week 4
+[[DNS Server]]
