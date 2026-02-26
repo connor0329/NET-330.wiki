@@ -77,3 +77,26 @@ This is also static route telling R0 "if you need to reach anything on the 50.0.
 ### Define "Inside" and "Outside" on your NAT interfaces
 
 `ip nat inside` marks the interface facing the **private/internal network** (in this case FastEthernet 0/0 on R1, which connects to the web server at 10.0.0.2), while `ip nat outside marks` the interface facing the **public/external network** (the serial interface connecting toward R0 and the PCs). NAT uses these designations to know which direction to translate — traffic coming from the "inside" gets its private IP swapped for a public one as it crosses to the "outside."
+
+#### Inside 
+
+```bash
+interface fastEthernet 0/0
+ip nat inside
+```
+
+#### Outside
+
+```bash
+interface serial 0/0/0
+ip nat outside
+```
+
+### Create the static rule
+
+```bash
+ip nat inside source static 10.0.0.2 50.0.0.1
+```
+
+This creates a permanent one-to-one mapping that tells R1 "whenever you see traffic coming from the inside source 10.0.0.2, always translate it to the public address 50.0.0.1." This means anyone on the outside network trying to reach 50.0.0.1 will automatically be forwarded to the web server at 10.0.0.2
+
