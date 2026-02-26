@@ -11,4 +11,6 @@
 
 # Week 6
 
+[[NAT Configuration (static)]]
+[[]]
 [[]]
