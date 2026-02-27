@@ -11,5 +11,5 @@
 
 # Week 6
 
-[[NAT Configuration (static)]] 
+[[NAT Configuration (static)]]   
 [[NAT Configuration (PAT)]]
