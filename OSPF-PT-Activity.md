@@ -42,6 +42,42 @@ router ospf 1
    * `0.0.0.7` — the wildcard mask, which is the inverse of the subnet mask. Instead of telling OSPF what to match, it tells OSPF what it's allowed to ignore. A 7 in the last octet means the last 3 bits can be anything — which covers all 8 addresses in a /29 network. You flip each bit of the subnet mask to get it (255.255.255.248 → 0.0.0.7).
    * `area 0` — assigns this network to OSPF Area 0, also called the backbone area. All routers in a basic single-area OSPF setup must be in Area 0 to exchange routing information with each other.
 
+## Data-Center3 Router 
+
+The DataCenter-Router3 serves as the hub of the network, acting as the central router that connects all other routers (Border, East, and West) together and routes traffic between them.
+
+### East-Router Facing Interface 
+
+```bash
+interface g0/0
+ ip address 10.5.1.22 255.255.255.252
+ no shutdown
+```
+### West-Router Facing Interface 
+
+```bash
+interface g0/1
+ ip address 10.5.1.33 255.255.255.252
+ no shutdown
+```
+
+### Border-Router Facing Interface
+
+```bash
+interface g0/2
+ ip address 10.5.1.2 255.255.255.248
+ no shutdown
+```
+
+### OSPF
+
+```bash
+router ospf 1
+ network 10.5.1.0 0.0.0.7 area 0
+ network 10.5.1.20 0.0.0.3 area 0
+ network 10.5.1.32 0.0.0.3 area 0
+```
+
 
 
 
