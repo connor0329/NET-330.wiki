@@ -6,7 +6,7 @@ OSPF is a protocol that routers use to automatically learn about all the other n
 
 <img width="742" height="490" alt="image" src="https://github.com/user-attachments/assets/2eb10a2b-80aa-4a16-b80a-e5a92d9d456c" />
 
-# Network Assignments for PCs
+## Network Assignments for PCs
 
 **East-PC:**
 
@@ -15,4 +15,33 @@ OSPF is a protocol that routers use to automatically learn about all the other n
 **West-PC:**
 
 IP: `10.5.40.2` | Mask: `255.255.255.0` | Gateway: `10.5.40.1`
+
+## Border-Router1
+
+The Border Router represents the edge of the enterprise network — the point where internal traffic connects to an outside network (like the internet or another organization's network), acting as the gateway between the internal OSPF domain and the outside world.
+
+### Interface Config
+
+```bash
+interface g0/0
+ ip address 10.5.1.1 255.255.255.248
+ no shutdown
+```
+
+### OSPF Routing
+
+```bash
+router ospf 1
+ network 10.5.1.0 0.0.0.7 area 0
+```
+
+* `router ospf 1` - This command creates and enters the OSPF routing process on the router
+  * The `1` is just a process ID
+* `network 10.5.1.0 0.0.0.7 area 0`
+   * `10.5.1.0` — the network address you want OSPF to pay attention to. OSPF will look at the router's interfaces and find any that fall within this network range.
+   * `0.0.0.7` — the wildcard mask, which is the inverse of the subnet mask. Instead of telling OSPF what to match, it tells OSPF what it's allowed to ignore. A 7 in the last octet means the last 3 bits can be anything — which covers all 8 addresses in a /29 network. You flip each bit of the subnet mask to get it (255.255.255.248 → 0.0.0.7).
+   * `area 0` — assigns this network to OSPF Area 0, also called the backbone area. All routers in a basic single-area OSPF setup must be in Area 0 to exchange routing information with each other.
+
+
+
 
