@@ -6,3 +6,13 @@ OSPF is a protocol that routers use to automatically learn about all the other n
 
 <img width="742" height="490" alt="image" src="https://github.com/user-attachments/assets/2eb10a2b-80aa-4a16-b80a-e5a92d9d456c" />
 
+# Network Assignments for PCs
+
+**East-PC:**
+
+* IP: `10.5.20.2` | Mask: `255.255.255.0` | Gateway: `10.5.20.1`
+
+West-PC:
+
+IP: `10.5.40.2` | Mask: `255.255.255.0` | Gateway: `10.5.40.1`
+
