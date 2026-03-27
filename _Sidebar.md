@@ -15,4 +15,4 @@
 [[NAT Configuration (PAT)]]
 
 # Week 8
-[[OSPF Activity]]
+[[OSPF PT Activity]]
