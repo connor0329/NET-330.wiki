@@ -12,7 +12,7 @@ OSPF is a protocol that routers use to automatically learn about all the other n
 
 * IP: `10.5.20.2` | Mask: `255.255.255.0` | Gateway: `10.5.20.1`
 
-West-PC:
+**West-PC:**
 
 IP: `10.5.40.2` | Mask: `255.255.255.0` | Gateway: `10.5.40.1`
 
