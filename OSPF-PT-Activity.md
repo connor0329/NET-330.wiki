@@ -33,6 +33,8 @@ interface g0/0
 ```bash
 router ospf 1
  network 10.5.1.0 0.0.0.7 area 0
+end
+write memory
 ```
 
 * `router ospf 1` - This command creates and enters the OSPF routing process on the router
@@ -76,8 +78,28 @@ router ospf 1
  network 10.5.1.0 0.0.0.7 area 0
  network 10.5.1.20 0.0.0.3 area 0
  network 10.5.1.32 0.0.0.3 area 0
+end
+write memory
 ```
 
+## East-Router 
 
+East-Router2 serves as the gateway for the East LAN, connecting the East-PC (and any other devices on the 10.5.20.0/24 network) to the rest of the OSPF routing domain.
+
+### Border-Router Facing Interface
+
+```bash
+interface g0/0
+ ip address 10.5.1.21 255.255.255.252
+ no shutdown
+```
+
+### LAN Facing Interface 
+
+```bash
+interface g0/1
+ ip address 10.5.20.1 255.255.255.0
+ no shutdown
+```
 
 
