@@ -119,20 +119,30 @@ West-Router4 serves as the gateway for the West LAN, connecting the West-PC (and
 ### Datacenter Facing Interface 
 
 ```bash
-
+interface g0/0
+ ip address 10.5.1.34 255.255.255.252
+ no shutdown
 ```
 
 
 ### LAN Facing Interface 
 
 ```bash
-
+interface g0/1
+ ip address 10.5.40.1 255.255.255.0
+ no shutdown
 ```
 
 
 ### OSPF 
 
 ```bash
-
+router ospf 1
+ network 10.5.1.32 0.0.0.3 area 0
+ network 10.5.40.0 0.0.0.255 area 0
+end
+write memory
 ```
+
+
 
