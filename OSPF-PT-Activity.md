@@ -102,4 +102,37 @@ interface g0/1
  no shutdown
 ```
 
+### OSPF
+
+```bash
+router ospf 1
+ network 10.5.1.20 0.0.0.3 area 0
+ network 10.5.20.0 0.0.0.255 area 0
+end
+write memory
+```
+
+## West-Border Router 
+
+West-Router4 serves as the gateway for the West LAN, connecting the West-PC (and any other devices on the 10.5.40.0/24 network) to the rest of the enterprise network through DataCenter-Router3 via OSPF.
+
+### Datacenter Facing Interface 
+
+```bash
+
+```
+
+
+### LAN Facing Interface 
+
+```bash
+
+```
+
+
+### OSPF 
+
+```bash
+
+```
 
