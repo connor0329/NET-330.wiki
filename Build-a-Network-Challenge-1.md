@@ -108,3 +108,38 @@ interface vlan 10
  ip address 172.16.10.2 255.255.255.0
  no shutdown
 ```
+
+### Assign interface facing BTV-Router to VLAN 10
+
+```bash
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 10
+```
+
+### Assign interface facing User-Laptop to VLAN 5
+
+```bash
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 5
+```
+
+### Assign interface facing DataCenter-Station to VLAN 6
+
+```bash
+interface FastEthernet0/6
+ switchport mode access
+ switchport access vlan 6
+```
+
+### OSPF 
+
+```bash
+router ospf 1
+ network 172.16.5.0 0.0.0.255 area 0
+ network 172.16.6.0 0.0.0.255 area 0
+ network 172.16.10.0 0.0.0.255 area 0 
+```
+
+
