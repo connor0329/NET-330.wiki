@@ -67,3 +67,44 @@ router ospf 1
 end
 write memory
 ```
+
+## BTV-MultiLayerSwitch
+
+The BTV-Dist-MultiLayerSwitch serves as the distribution layer for the Burlington office, acting as both a switch and a router. It connects the User and Data Center VLANs to the rest of the network by routing traffic between them and passing it up to the BTV-Router.
+
+### Enable Layer 3 Routing
+
+```bash
+ip routing
+```
+
+### Users VLAN
+
+```bash
+vlan 5
+ name Users
+interface vlan 5
+ ip address 172.16.5.1 255.255.255.0
+ no shutdown
+```
+
+### DataCenter VLAN
+
+```bash
+vlan 6
+ name DataCenter
+interface vlan 6
+ ip address 172.16.6.1 255.255.255.0
+ no shutdown
+```
+
+### Core VLAN
+
+
+```bash
+vlan 10
+ name Core
+interface vlan 10
+ ip address 172.16.10.2 255.255.255.0
+ no shutdown
+```
