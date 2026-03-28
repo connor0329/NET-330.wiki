@@ -8,4 +8,42 @@ Foster 202 Company has two offices — one in Burlington and one in Montreal —
 <img width="471" height="106" alt="image" src="https://github.com/user-attachments/assets/40686ea1-e1dd-4e57-b857-21d97d37e29a" />
 
 
-## 
+## MTL-Router 
+
+MTL-Router serves as the gateway for the Montreal office, connecting the local Montreal network to the rest of the Foster 202 Company through the serial link back to Burlington. It is the single point of entry and exit for all traffic going to and from the Montreal side of the network.
+
+### BT-Router Facing interface 
+
+```bash
+interface Serial0/1/0
+ ip address 172.16.0.2 255.255.255.252
+ no shutdown
+```
+
+### LAN facing interface
+
+```bash
+interface FastEthernet0/0
+ ip address 172.16.20.1 255.255.255.0
+ no shutdown
+```
+
+### OSPF 
+
+```bash
+router ospf 1
+ network 172.16.0.0 0.0.0.3 area 0
+ network 172.16.20.0 0.0.0.255 area 0
+end
+write memory
+```
+
+## BTV-Router
+
+BTV-Router serves as the central gateway for the Burlington office, connecting the internal network (through the multilayer switch) to the Montreal office over the serial link. It also participates in OSPF so that routes to and from all networks — including Montreal — are shared across the entire company.
+
+### MTL-Router Facing Interface
+
+```bash
+
+```
