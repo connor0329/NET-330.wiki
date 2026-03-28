@@ -49,3 +49,21 @@ interface Serial0/0
  ip address 172.16.0.1 255.255.255.252
  no shutdown
 ```
+
+### LAN Facing Interface
+
+```bash
+interface FastEthernet0/0
+ ip address 172.16.10.1 255.255.255.0
+ no shutdown
+```
+
+### OSPF
+
+```bash
+router ospf 1
+ network 172.16.0.0 0.0.0.3 area 0
+ network 172.16.10.0 0.0.0.255 area 0
+end
+write memory
+```
