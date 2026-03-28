@@ -45,5 +45,7 @@ BTV-Router serves as the central gateway for the Burlington office, connecting t
 ### MTL-Router Facing Interface
 
 ```bash
-
+interface Serial0/0
+ ip address 172.16.0.1 255.255.255.252
+ no shutdown
 ```
