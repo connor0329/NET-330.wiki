@@ -8,7 +8,7 @@ Foster 202 Company's network now extends beyond its own two offices to connect w
 
 ### Interface facing Vermont ISP 
 
-
+An ISP (Internet Service Provider) is a company that owns and operates the network infrastructure that connects other networks together, allowing traffic to pass between them. In this lab, the Vermont and Pacific ISPs act as the middlemen that sit between Foster 202 and the outside companies, forwarding traffic along the path to its destination.
 
 ```bash
 interface FastEthernet0/1
@@ -39,6 +39,8 @@ BGP (Border Gateway Protocol) is a routing protocol used to exchange route infor
 router bgp 3033
  neighbor 192.168.2.1 remote-as 1010
  redistribute ospf 1
+end
+write memory
 ```
 
 `router bgp 3033` — This starts the BGP routing process and declares that this router belongs to AS (Autonomous System) number 3033, which is Foster 202 Company's assigned network identifier  
@@ -46,3 +48,35 @@ router bgp 3033
 `neighbor 192.168.2.1 remote-as 1010` — This tells the router that it has a BGP peer at IP address 192.168.2.1 (the Vermont-ISP), and that peer belongs to AS 1010. This is how BGP routers establish a relationship with each other — they need to explicitly identify who their neighbors are and what network they belong to  
  
 `redistribute ospf 1` — This takes all the routes that BTV-Router has learned through OSPF from inside the Foster 202 network (Burlington, Montreal, the VLANs, etc.) and shares them outward through BGP
+
+## Vermont ISP 
+
+Vermont-ISP serves as the connection point between Foster 202 Company's internal network and the rest of the external network, acting as the gateway that carries Foster 202's traffic out to the Pacific-ISP and ultimately to the Partner and Customer networks.
+
+### Pacific ISP Facing Interface
+
+```bash
+interface FastEthernet0/0
+ ip address 192.168.1.1 255.255.255.252
+ no shutdown
+```
+
+### BTV-Router Facing Interface
+
+```bash
+interface FastEthernet0/1
+ ip address 192.168.2.1 255.255.255.252
+ no shutdown
+```
+
+### BGP Config 
+
+```bash
+router bgp 1010
+ neighbor 192.168.1.2 remote-as 2054
+ neighbor 192.168.2.2 remote-as 3033
+ network 192.168.1.0 mask 255.255.255.252
+ network 192.168.2.0 mask 255.255.255.252
+```
+
+The last 2 two commands are telling the Vermont-ISP's BGP to advertise those two networks to its neighbors. The first one advertises the link between Vermont-ISP and Pacific-ISP, and the second advertises the link between Vermont-ISP and BTV-Router. Essentially, they are announcing to the rest of the BGP network "these two subnets exist here and are reachable through me," so that other routers know how to send traffic back to those networks.
