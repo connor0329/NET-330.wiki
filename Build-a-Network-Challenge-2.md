@@ -80,3 +80,101 @@ router bgp 1010
 ```
 
 The last 2 two commands are telling the Vermont-ISP's BGP to advertise those two networks to its neighbors. The first one advertises the link between Vermont-ISP and Pacific-ISP, and the second advertises the link between Vermont-ISP and BTV-Router. Essentially, they are announcing to the rest of the BGP network "these two subnets exist here and are reachable through me," so that other routers know how to send traffic back to those networks.
+
+## Pacific ISP
+
+Pacific-ISP sits at the center of the external network and serves as the hub that connects all the outside organizations together, linking the Vermont-ISP, the Partner Company, and the Customer Company so that traffic can flow between any of them.
+
+### Vermont ISP Facing Interface
+
+```bash
+interface FastEthernet0/0
+ ip address 192.168.1.2 255.255.255.252
+ no shutdown
+```
+
+### Partner Co Facing Interface 
+
+```bash
+interface FastEthernet0/1
+ ip address 192.168.3.1 255.255.255.252
+ no shutdown
+```
+
+### Customer Co Facing Interface
+
+```bash
+interface Serial0/1/0
+ ip address 192.168.4.1 255.255.255.252
+ no shutdown
+```
+
+### BGP Config
+
+```bash
+router bgp 2054
+ neighbor 192.168.1.1 remote-as 1010
+ neighbor 192.168.3.2 remote-as 34908
+ neighbor 192.168.4.2 remote-as 5132
+ network 192.168.1.0 mask 255.255.255.252
+ network 192.168.3.0 mask 255.255.255.252
+ network 192.168.4.0 mask 255.255.255.252
+```
+
+## Partner Co
+
+Partner Co represents an external organization that has its own independent network but is connected to Foster 202 Company through the ISPs, allowing devices on both networks to communicate with each other over the shared internet infrastructure.
+
+### Pacific ISP Facing Interface
+
+```bash
+interface FastEthernet0/0
+ ip address 192.168.3.2 255.255.255.252
+ no shutdown
+```
+
+### LAN Facing Interface
+
+```bash
+interface FastEthernet0/1
+ ip address 10.15.6.1 255.255.255.0
+ no shutdown
+```
+
+### BGP Config
+
+```bash
+router bgp 34908
+ neighbor 192.168.3.1 remote-as 2054
+ network 192.168.3.0 mask 255.255.255.252
+ network 10.15.6.0 mask 255.255.255.0
+```
+
+## Customer Co
+
+Customer Co represents an external organization that connects to Foster 202 Company's network through the Pacific-ISP, allowing devices on the Customer network to communicate with devices inside Foster 202's Burlington and Montreal offices.
+
+### Pacific ISP Facing Interface
+
+```bash
+Interface Serial0/1/0 
+ip address 192.168.4.2 255.255.255.252
+ no shutdown2
+```
+
+### LAN Facing Interface 
+
+```bash
+Interface FastEthernet0/0
+ip address 10.200.24.1 255.255.255.0
+ no shutdown
+```
+
+### BPG Config
+
+```bash
+router bgp 5132
+ neighbor 192.168.4.1 remote-as 2054
+ network 192.168.4.0 mask 255.255.255.252
+ network 10.200.24.0 mask 255.255.255.0
+```
