@@ -18,4 +18,5 @@
 [[OSPF PT Activity]]
 
 # Week 9
-[[Build a Network Challenge 1]]
+[[Build a Network Challenge 1]]  
+[[Build a Network Challenge 2]] 
