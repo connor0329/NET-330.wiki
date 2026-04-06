@@ -71,10 +71,36 @@ PC1 → ping `192.168.20.200` (Mail Server) → ✅ Should SUCCEED
 PC1 → ping `192.168.30.10` (PC5) → ✅ Should SUCCEED
 
 
-## On R1 Block Web Access (TCP port 80) from PCs to Web Server 
+## On R1 Block Web Access and Mail Access from PCs to Web Server 
 
 > [!NOTE]
 If you apply both BLOCK-WEB and BLOCK-MAIL on the same interface, combine them into one ACL — a router interface can only have one ACL per direction. Here's the combined version
 
+```bash
+ip access-list extended BLOCK-SERVERS
+
+# Web Access
+
+deny tcp 192.168.10.0 0.0.0.255 host 192.168.20.201 eq 80
+deny tcp 192.168.11.0 0.0.0.255 host 192.168.20.201 eq 80
+deny tcp 192.168.30.0 0.0.0.255 host 192.168.20.201 eq 80
+
+# Mail Access
+
+deny tcp 192.168.10.0 0.0.0.255 host 192.168.20.200 eq 25
+deny tcp 192.168.11.0 0.0.0.255 host 192.168.20.200 eq 25
+deny tcp 192.168.30.0 0.0.0.255 host 192.168.20.200 eq 25
+permit ip any any
+exit
+```
+
+### Apply OUTBOUND on the serial interface facing the servers
+
+```bash
+interface FastEthernet 0/0
+ip access-group BLOCK-SERVERS out
+exit exit
+write memory
+```
 
 
