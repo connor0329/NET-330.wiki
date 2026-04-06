@@ -53,25 +53,25 @@ permit ip any any
 
 `permit ip any any` - This rule allows everything else through
 
-### Apply INBOUND on the serial interface facing R1
+### Apply OUTBOUND on the serial interface facing R1
 
 ```bash
 interface serial 0/0/0
 ip access-group BLOCK-TO-ISP out
-exit
+exit exit
+write memory
 ```
 
 `ip access-group BLOCK-TO-ISP out` - The router checks the packet as it is walking out that interface toward the internet. If you had applied it inbound instead, it would never catch PC1's traffic because PC1's packets enter R2 through a LAN interface
 
 ### Test 
 
-PC1 → ping `200.200.200.1` → ❌ Should FAIL   
-PC1 → ping `192.168.20.200` (Mail Server) → ✅ Should SUCCEED   
+PC1 → ping `200.200.200.1` → ❌ Should FAIL      
+PC1 → ping `192.168.20.200` (Mail Server) → ✅ Should SUCCEED      
 PC1 → ping `192.168.30.10` (PC5) → ✅ Should SUCCEED
 
 
 ## On R1 Block Web Access (TCP port 80) from PCs to Web Server 
 
-```bash
 
-```
+
