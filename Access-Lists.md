@@ -32,9 +32,11 @@ exit exit
 write memory 
 ```
 
+`ip access-group BLOCK-11 in` - This means the router checks the packet the moment it arrives on that interface, before it even decides where to send it. So the traffic gets stopped right at the door 
+
 ## Test
 
-PC3 (`192.168.11.10`) → ping PC5 (`192.168.30.10`) → ❌ Should FAIL
+PC3 (`192.168.11.10`) → ping PC5 (`192.168.30.10`) → ❌ Should FAIL   
 PC1 (`192.168.10.10`) → ping PC5 → ✅ Should SUCCEED
 
 ## Extended ACL on R2 (Block 192.168.10.0/24 from reaching ISP 200.200.200.1)
@@ -59,10 +61,12 @@ ip access-group BLOCK-TO-ISP out
 exit
 ```
 
+`ip access-group BLOCK-TO-ISP out` - The router checks the packet as it is walking out that interface toward the internet. If you had applied it inbound instead, it would never catch PC1's traffic because PC1's packets enter R2 through a LAN interface
+
 ### Test 
 
-PC1 → ping `200.200.200.1` → ❌ Should FAIL
-PC1 → ping `192.168.20.200` (Mail Server) → ✅ Should SUCCEED
+PC1 → ping `200.200.200.1` → ❌ Should FAIL   
+PC1 → ping `192.168.20.200` (Mail Server) → ✅ Should SUCCEED   
 PC1 → ping `192.168.30.10` (PC5) → ✅ Should SUCCEED
 
 
