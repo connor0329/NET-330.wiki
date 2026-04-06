@@ -1,0 +1,17 @@
+# Lab
+
+<img width="1237" height="546" alt="image" src="https://github.com/user-attachments/assets/3224b52b-6446-4dd2-aa8c-b646612e27bb" />
+
+<img width="620" height="476" alt="image" src="https://github.com/user-attachments/assets/c1b9e34e-48c0-4ec3-b0b6-7503c5ada46f" />
+
+## ALC on R2
+
+An **Access Control List** (ACL) is a set of rules configured on a router that tells it which network traffic to allow or block based on criteria like source IP address, destination IP address, or port number. **R2** serves as the gateway router for the internal PC networks, specifically connecting the 192.168.10.0/24 subnet (PC1 and PC2) and the 192.168.11.0/24 subnet (PC3 and PC4) to the rest of the network through R1
+
+```bash
+
+```
+
+`ip access-list standard BLOCK-11` — This creates a new standard ACL and gives it the name "BLOCK-11." The word "standard" means this ACL can only filter traffic based on the source IP address, nothing else   
+`deny 192.168.11.0 0.0.0.255` — This is the actual blocking rule. The 0.0.0.255 is a wildcard mask (the inverse of a subnet mask) that tells the router to match any address in the entire 192.168.11.0/24 range, meaning any packet coming from that network will be dropped   
+`permit any` — This allows all other traffic through. This line is critical because Cisco routers have an invisible "deny all" at the end of    every ACL, so without this line, ALL traffic would be blocked — not just the 192.168.11.0 network
