@@ -13,5 +13,7 @@ An **Access Control List** (ACL) is a set of rules configured on a router that t
 ```
 
 `ip access-list standard BLOCK-11` — This creates a new standard ACL and gives it the name "BLOCK-11." The word "standard" means this ACL can only filter traffic based on the source IP address, nothing else   
-`deny 192.168.11.0 0.0.0.255` — This is the actual blocking rule. The 0.0.0.255 is a wildcard mask (the inverse of a subnet mask) that tells the router to match any address in the entire 192.168.11.0/24 range, meaning any packet coming from that network will be dropped   
+
+`deny 192.168.11.0 0.0.0.255` — This is the actual blocking rule. The 0.0.0.255 is a wildcard mask (the inverse of a subnet mask) that tells the router to match any address in the entire 192.168.11.0/24 range, meaning any packet coming from that network will be dropped  
+ 
 `permit any` — This allows all other traffic through. This line is critical because Cisco routers have an invisible "deny all" at the end of    every ACL, so without this line, ALL traffic would be blocked — not just the 192.168.11.0 network
