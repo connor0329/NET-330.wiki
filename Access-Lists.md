@@ -32,12 +32,42 @@ exit exit
 write memory 
 ```
 
+## Test
+
+PC3 (`192.168.11.10`) → ping PC5 (`192.168.30.10`) → ❌ Should FAIL
+PC1 (`192.168.10.10`) → ping PC5 → ✅ Should SUCCEED
+
 ## Extended ACL on R2 (Block 192.168.10.0/24 from reaching ISP 200.200.200.1)
+
+```bash
+ip access-list extended BLOCK-TO-ISP
+deny ip 192.168.10.0 0.0.0.255 host 200.200.200.1
+permit ip any any
+```
+
+`ip access-list extended BLOCK-TO-ISP` - This creates a new extended access list and gives it the name "BLOCK-TO-ISP." The word "extended" means this ACL can filter traffic based on both the source and destination address 
+  
+`deny ip 192.168.10.0 0.0.0.255 host 200.200.200.1` - This tells the router to drop any IP packet that comes from any address in the 192.168.10.0/24 network and is heading specifically to 200.200.200.1   
+
+`permit ip any any` - This rule allows everything else through
+
+### Apply INBOUND on the serial interface facing R1
+
+```bash
+interface serial 0/0/0
+ip access-group BLOCK-TO-ISP out
+exit
+```
+
+### Test 
+
+PC1 → ping `200.200.200.1` → ❌ Should FAIL
+PC1 → ping `192.168.20.200` (Mail Server) → ✅ Should SUCCEED
+PC1 → ping `192.168.30.10` (PC5) → ✅ Should SUCCEED
+
+
+## On R1 Block Web Access (TCP port 80) from PCs to Web Server 
 
 ```bash
 
 ```
-
-`ip access-list extended BLOCK-TO-ISP` - This creates a new extended access list and gives it the name "BLOCK-TO-ISP." The word "extended" means this ACL can filter traffic based on both the source and destination address   
-`deny ip 192.168.10.0 0.0.0.255 host 200.200.200.1` - This tells the router to drop any IP packet that comes from any address in the 192.168.10.0/24 network and is heading specifically to 200.200.200.1   
-`permit ip any any` - This rule allows everything else through
