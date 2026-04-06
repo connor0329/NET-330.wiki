@@ -73,7 +73,7 @@ PC1 → ping `192.168.30.10` (PC5) → ✅ Should SUCCEED
 
 ## On R1 Block Web Access (TCP port 80) from PCs to Web Server 
 
-> !NOTE
+> [!NOTE]
 If you apply both BLOCK-WEB and BLOCK-MAIL on the same interface, combine them into one ACL — a router interface can only have one ACL per direction. Here's the combined version
 
 
