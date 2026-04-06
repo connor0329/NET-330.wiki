@@ -9,7 +9,10 @@
 An **Access Control List** (ACL) is a set of rules configured on a router that tells it which network traffic to allow or block based on criteria like source IP address, destination IP address, or port number. **R2** serves as the gateway router for the internal PC networks, specifically connecting the 192.168.10.0/24 subnet (PC1 and PC2) and the 192.168.11.0/24 subnet (PC3 and PC4) to the rest of the network through R1
 
 ```bash
-
+ip access-list extended BLOCK-TO-ISP
+deny ip 192.168.10.0 0.0.0.255 host 200.200.200.1
+permit ip any any
+exit
 ```
 
 `ip access-list standard BLOCK-11` — This creates a new standard ACL and gives it the name "BLOCK-11." The word "standard" means this ACL can only filter traffic based on the source IP address, nothing else   
