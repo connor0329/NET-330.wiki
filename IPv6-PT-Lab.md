@@ -48,3 +48,22 @@ interface fastethernet0/0
 ```
 
 `ipv6 address autoconfig` - This tells the router interface to automatically obtain an IPv6 address from a neighboring router's advertisement, rather than you manually typing one in, in this case, Champlain and Middlebury's F0/0 interfaces use it to pick up an address on the VTEL network (`1800:2200:185::/64`)
+
+
+## Middlebury Router (MC-R)
+
+### Defining IPv6 and Giving it a name
+
+```bash
+ipv6 unicast-routing
+ipv6 general-prefix midd-pre 2001:1890:139D::/64
+```
+
+### LAN facing Interface
+
+```bash
+interface fastethernet0/1
+ ipv6 address 2001:1890:139D::1/64
+ no shutdown
+ ipv6 rip process1 enable
+```
