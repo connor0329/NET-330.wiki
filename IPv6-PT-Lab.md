@@ -47,3 +47,4 @@ interface fastethernet0/0
  ipv6 rip process1 enable
 ```
 
+`ipv6 address autoconfig` - This tells the router interface to automatically obtain an IPv6 address from a neighboring router's advertisement, rather than you manually typing one in, in this case, Champlain and Middlebury's F0/0 interfaces use it to pick up an address on the VTEL network (`1800:2200:185::/64`)
