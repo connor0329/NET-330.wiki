@@ -10,9 +10,9 @@ IPv6 is the newer version of the addressing system used to identify devices on t
 - 2001:1890:139D::/64 assigned prefix to Middlebury College
 - 1800:2200:185::/64 is the network used by the ISP, VTEL, to connect Champlain and Middlebury.
 
-## Champlain Router 
+## Champlain Router (CC-R)
 
-### 
+### Defining IPv6 and Giving it a name
 
 ```bash
 ipv6 unicast-routing
@@ -20,4 +20,18 @@ ipv6 general-prefix champ-pre 2620:E4:C000::/64
 ```
 
 `ipv6 unicast-routing` - By default, Cisco routers won't forward IPv6 traffic between their interfaces the way they do with IPv4 — this command turns that behavior on, so the router will actually pass IPv6 packets from one network to another   
+
 `ipv6 general-prefix champ-pre 2620:E4:C000::/64`- This saves the network prefix `2620:E4:C000::/64` under a nickname ("champ-pre") so you can reference it by that name later instead of retyping the full address
+
+### LAN facing interface
+
+```bash
+interface fastethernet0/1
+ ipv6 address 2620:E4:C000::1/64
+ no shutdown
+ ipv6 rip process1 enable
+```
+
+`ipv6 address 2620:E4:C000::1/64` - This manually assigns a specific IPv6 address to the router interface you're currently configuring. The `/64` tells the router that the first 64 bits (`2620:E4:C000`) are the network portion, and the remaining 64 bits (`::1`) are the host portion  
+
+`ipv6 rip process1 enable` - Turns on RIP routing on this interface, which makes the router automatically share its known networks with neighboring routers  
