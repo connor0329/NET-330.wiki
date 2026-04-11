@@ -96,3 +96,5 @@ interface fastethernet0/0
  ipv6 rip process1 enable
 ```
 
+`ipv6 address 1800:2200:185::/64 eui-64` - This command assigns an IPv6 address to the interface using the **EUI-64** method. You provide the network prefix (`1800:2200:185::/64`) and the router automatically generates the host portion of the address by using the interface's MAC address — it splits the MAC in half, inserts `FF:FE` in the middle, and flips a bit to create a unique 64-bit host ID. The result is a full 128-bit IPv6 address that is guaranteed to be unique on the network without you having to manually type the host portion
+
