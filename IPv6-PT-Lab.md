@@ -67,3 +67,32 @@ interface fastethernet0/1
  no shutdown
  ipv6 rip process1 enable
 ```
+
+### VTEL Switch facing Interface
+
+```bash
+interface fastethernet0/0
+ ipv6 address autoconfig
+ no shutdown
+ ipv6 rip process1 enable
+```
+
+## VTEL Router
+
+VTEL is the ISP connecting the two separate networks (Champlain and Middlebury), serving as the middleman that passes traffic between the two sites. It also advertises its prefix onto the WAN link, which is how the Champlain and Middlebury routers automatically obtain their WAN-facing IPv6 addresses. Without it, the two campus routers would have no way to reach each other
+
+### Defining IPv6
+
+```bash
+ipv6 unicast-routing
+```
+
+### VTEL Switch facing Interface
+
+```bash
+interface fastethernet0/0
+ ipv6 address 1800:2200:185::/64 eui-64
+ no shutdown
+ ipv6 rip process1 enable
+```
+
