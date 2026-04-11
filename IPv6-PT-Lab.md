@@ -9,3 +9,4 @@ IPv6 is the newer version of the addressing system used to identify devices on t
 - 2620:E4:C000::/64 assigned prefix to Champlain College
 - 2001:1890:139D::/64 assigned prefix to Middlebury College
 - 1800:2200:185::/64 is the network used by the ISP, VTEL, to connect Champlain and Middlebury.
+
