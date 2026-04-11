@@ -35,3 +35,15 @@ interface fastethernet0/1
 `ipv6 address 2620:E4:C000::1/64` - This manually assigns a specific IPv6 address to the router interface you're currently configuring. The `/64` tells the router that the first 64 bits (`2620:E4:C000`) are the network portion, and the remaining 64 bits (`::1`) are the host portion  
 
 `ipv6 rip process1 enable` - Turns on RIP routing on this interface, which makes the router automatically share its known networks with neighboring routers  
+
+### VTEL Switch facing Interface
+
+VTEL acts as the ISP connecting the Champlain and Middlebury networks together. Without it, the two sites would have no path to reach each other
+
+```bash
+interface fastethernet0/0
+ ipv6 address autoconfig
+ no shutdown
+ ipv6 rip process1 enable
+```
+
