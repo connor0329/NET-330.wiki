@@ -25,4 +25,4 @@
 [[Access Lists]]
 
 # Week 11
-[[IPv6 PT]]
+[[IPv6 PT Lab]]
